@@ -1,0 +1,315 @@
+.projects-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(#f69b1221, transparent 80%),
+    linear-gradient(90deg, #12120d 0%, #211d0e 48%, #101610 100%);
+}
+
+.projects-section::before {
+  position: absolute;
+  z-index: 0;
+  top: -290px;
+  left: 50%;
+  width: min(900px, 110vw);
+  height: 1000px;
+  content: '';
+  transform: translateX(-50%);
+  background:
+    linear-gradient(0deg, #211d0e 4%, transparent 12%),
+    radial-gradient(ellipse at 50% 32%, rgba(253, 232, 127, 0.833), transparent 52%),
+    radial-gradient(ellipse at 50% 32%, rgb(255, 213, 0), transparent 42%),
+    conic-gradient(from 90deg at 50% 20%, transparent 50deg, rgb(204, 171, 7) 60deg, rgba(204, 171, 7, 0.395) 90deg, rgb(204, 171, 7) 120deg, transparent 130deg);
+  filter: blur(15px);
+  background-blend-mode: normal, lighten, screen, normal;
+  opacity: .7;
+}
+
+.projects-section > .MuiContainer-root { position: relative; z-index: 1; }
+
+@keyframes projects-neon-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); opacity: .5; }
+  100% { transform: translate3d(1.5%, 1%, 0) scale(1.06); opacity: .9; }
+}
+
+.projects-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.project-filters.MuiTabs-root {
+  min-height: 42px;
+  padding: 4px;
+  border: 1px solid rgba(220, 194, 122, 0);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(16, 23, 25, .65), rgba(240, 200, 8, .04));
+  box-shadow: inset 0 1px rgba(255, 231, 110, .1);
+}
+
+.project-filters .MuiTabs-flexContainer {
+  gap: 2px;
+}
+
+.project-filters .MuiTabs-indicator {
+  inset: 4px auto 4px 4px;
+  height: auto;
+  border-radius: 999px;
+  background: #edf645;
+  box-shadow: 0 0 18px rgba(215, 243, 106, .28);
+  transition: left .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1);
+}
+
+.project-filters .MuiTab-root {
+  z-index: 1;
+  min-width: 74px;
+  min-height: 32px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font: 10px 'IBM Plex Mono', monospace;
+  text-transform: none;
+  transition: color .2s ease;
+}
+
+.project-filters .MuiTab-root.Mui-selected {
+  color: #101719;
+}
+
+.project-filters .MuiTabs-scrollButtons {
+  color: var(--yellow);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1200px;
+}
+
+.project-card.MuiCard-root {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --project-accent: #d7f36a;
+  --project-tint: rgba(215, 243, 106, .16);
+  --project-edge: rgba(215, 243, 106, .38);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0px;
+  background: #af7d073d;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .38), inset 0 1px rgba(255, 231, 110, .1);
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease;
+  will-change: transform;
+}
+
+.project-card.MuiCard-root::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--reflection-x, 50%) var(--reflection-y, 0%),
+    #fac34322,
+    transparent 34%
+  );
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  background-blend-mode: lighten;
+}
+
+.project-card.MuiCard-root:hover::before {
+  opacity: 1;
+}
+
+.project-card--mint.MuiCard-root {
+  --project-accent: #71e3bd;
+  --project-tint: rgba(113, 227, 189, .12);
+  --project-edge: rgba(113, 227, 189, .32);
+}
+
+.project-card--amber.MuiCard-root {
+  --project-accent: #f0c808;
+  --project-tint: rgba(240, 200, 8, .13);
+  --project-edge: rgba(249, 255, 74, .34);
+}
+
+.project-card--cloud.MuiCard-root {
+  --project-accent: #d7f36a;
+  --project-tint: rgba(215, 243, 106, .11);
+  --project-edge: rgba(215, 243, 106, .3);
+}
+
+.project-card.MuiCard-root:hover {
+  background: #af930794;
+  box-shadow: 0px 0px 17px 1px #af7d073d, inset 0px 0px 15px 5px #af7d073d;
+}
+
+.project-image {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #26241a;
+  transform: translateZ(1px);
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.9) brightness(.86);
+  transition: transform .5s ease, filter .5s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.045);
+  filter: saturate(1) brightness(.96);
+}
+
+.project-image.mint { background: #193c37; }
+.project-image.amber { background: #3b3525; }
+.project-image.cloud { background: #34351f; }
+
+.project-image::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(180deg, rgba(4, 11, 12, .32), transparent 46%, rgba(4, 11, 12, .24));
+  pointer-events: none;
+}
+
+.project-count {
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  left: 16px;
+  color: #f3edda;
+  font: 10px 'IBM Plex Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.project-open.MuiIconButton-root {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 12px;
+  width: 39px;
+  height: 39px;
+  background: #191a12;
+  color: #f7cb3c;
+  transition: transform .2s ease, color .2s ease, background .2s ease;
+}
+
+.project-open.MuiIconButton-root:hover {
+  transform: translate(2px, -2px);
+  background: #f7cb3c;
+  color: #101719;
+}
+
+.project-content.MuiCardContent-root {
+  padding: 19px;
+}
+
+.project-content.MuiCardContent-root:last-child {
+  padding-bottom: 20px;
+}
+
+.project-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-title-row h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.project-title-row span,
+.project-content p {
+  color: white;
+  font-size: 11px;
+}
+
+.project-content p {
+  margin: 8px 0 12px;
+  line-height: 1.65;
+}
+
+.project-type {
+  color: var(--gold);
+  font: 9px 'IBM Plex Mono', monospace;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.project-technologies {
+  display: flex;
+  border-radius: 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.project-technologies span {
+  border-radius: 10px;
+  padding: 4px 7px;
+  border: 1px solid #afc1ba52;
+  color: var(--yellow);
+  background: rgba(240, 200, 8, .08);
+  box-shadow: inset 0 1px rgba(255, 213, 1, 0.427);
+  font: 9px 'IBM Plex Mono', monospace;
+}
+
+.projects-footnote {
+  margin-top: 42px;
+  color: var(--muted);
+  font: 9px 'IBM Plex Mono', monospace;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+
+.projects-footnote span {
+  margin-left: 6px;
+  color: var(--yellow);
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-image { height: 210px; }
+}
+
+@media (max-width: 680px) {
+  .projects-heading { align-items: start; flex-direction: column; margin-bottom: 26px; }
+  .project-filters.MuiTabs-root { max-width: 100%; }
+  .project-filters .MuiTab-root { min-width: auto; padding: 7px 11px; }
+  .project-grid { grid-template-columns: 1fr; gap: 18px; }
+  .project-image { height: clamp(230px, 70vw, 340px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-section::after { animation: none; }
+  .project-card.MuiCard-root,
+  .project-image img,
+  .project-open.MuiIconButton-root,
+  .project-filters .MuiTabs-indicator {
+    transition: none;
+  }
+
+  .project-card.MuiCard-root::before { display: none; }
+
+  .project-card.MuiCard-root {
+    transform: none;
+    will-change: auto;
+  }
+}
