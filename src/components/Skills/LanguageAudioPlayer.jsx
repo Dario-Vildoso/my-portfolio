@@ -21,7 +21,6 @@ export default function LanguageAudioPlayer({
         Your browser does not support audio playback.
       </audio>
       {hasError && <p className="audio-unavailable">The audio file could not be loaded.</p>}
-      {!src && <p className="audio-unavailable">Set languageAudioSrc to the path of your audio file.</p>}
     </div>
   );
 }
