@@ -2,6 +2,21 @@ import { Card, CardContent, IconButton } from '@mui/material';
 import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded';
 
 export default function ProjectCard({ project, index }) {
+  const hasImage = typeof project.image === 'string' && project.image.trim().length > 0;
+  const projectLink = (
+    <IconButton
+      component="a"
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${project.name} on GitHub`}
+      title={`Open ${project.name} on GitHub`}
+      className={hasImage ? 'project-open' : 'project-open project-open--inline'}
+    >
+      <ArrowOutwardRoundedIcon />
+    </IconButton>
+  );
+
   const handlePointerMove = (event) => {
     if (event.pointerType !== 'mouse') return;
 
@@ -27,17 +42,18 @@ export default function ProjectCard({ project, index }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
     >
-      <div className={`project-image ${project.color}`}>
-        <img src={project.image} alt={`Illustration for ${project.name}`} />
-        <span className="project-count">0{index + 1}</span>
-        <IconButton aria-label={`View contribution ${project.name}`} className="project-open">
-          <ArrowOutwardRoundedIcon />
-        </IconButton>
-      </div>
+      {hasImage && (
+        <div className={`project-image ${project.color}`}>
+          <img src={project.image} alt={`Illustration for ${project.name}`} />
+          <span className="project-count">0{index + 1}</span>
+          {projectLink}
+        </div>
+      )}
       <CardContent className="project-content">
-        <div className="project-title-row">
+        <div className={`project-title-row${hasImage ? '' : ' project-title-row--no-image'}`}>
           <h3>{project.name}</h3>
-          <span>{project.year}</span>
+          <span>{project.source}</span>
+          {!hasImage && projectLink}
         </div>
         <p>{project.description}</p>
         <span className="project-type">{project.type}</span>

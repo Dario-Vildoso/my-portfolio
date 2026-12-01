@@ -6,12 +6,12 @@ import './projects.css';
 
 export default function ProjectsSection({
   id = 'proyectos',
-  sectionIndex = '04 — SELECTED CONTRIBUTIONS',
-  title = 'Improving how work gets',
-  highlight = 'done.',
+  sectionIndex = '04 — FEATURED GITHUB PROJECTS',
+  title = 'Built to explore',
+  highlight = 'new ideas.',
   projects = defaultProjects,
   filters = projectFilters,
-  footnote = 'WORK HIGHLIGHTS · BASED ON PROFESSIONAL EXPERIENCE',
+  footnote = 'ACADEMIC AND TEAM PROJECTS · OPEN ON GITHUB',
   containerMaxWidth = 'lg',
 }) {
   const [projectFilter, setProjectFilter] = useState('All');
@@ -32,7 +32,7 @@ export default function ProjectsSection({
             className="project-filters"
             value={projectFilter}
             onChange={(_, value) => setProjectFilter(value)}
-            aria-label="Filter contributions"
+            aria-label="Filter projects"
             selectionFollowsFocus
           >
             {filters.map((filter) => (

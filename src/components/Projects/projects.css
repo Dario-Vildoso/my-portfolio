@@ -206,6 +206,12 @@
   transition: transform .2s ease, color .2s ease, background .2s ease;
 }
 
+.project-open--inline.MuiIconButton-root {
+  position: static;
+  flex: 0 0 39px;
+  margin-left: 8px;
+}
+
 .project-open.MuiIconButton-root:hover {
   transform: translate(2px, -2px);
   background: #f7cb3c;
@@ -232,6 +238,15 @@
   color: var(--ink);
   font-size: 16px;
   font-weight: 500;
+}
+
+.project-title-row--no-image {
+  align-items: center;
+}
+
+.project-title-row--no-image h3 {
+  flex: 1;
+  min-width: 0;
 }
 
 .project-title-row span,
