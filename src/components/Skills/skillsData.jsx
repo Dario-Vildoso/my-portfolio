@@ -66,8 +66,8 @@ export const defaultSkillGroups = [
 ];
 
 export const defaultLanguages = [
-  { label: 'Spanish', lang: 'es-ES', level: 'Native', sample: 'Hola, soy Dario, ingeniero en sistemas y desarrollador de aplicaciones web.' },
-  { label: 'English', lang: 'en-US', level: 'C1', sample: 'Hello, I am Dario, a Systems Engineer and web application developer.' },
+  { id: 'spanish', label: 'Spanish', lang: 'es-ES', level: 'Native', audioSrc: '' },
+  { id: 'english', label: 'English', lang: 'en-US', level: 'C1', audioSrc: '' },
 ];
 
 export const defaultConnectorPaths = [
