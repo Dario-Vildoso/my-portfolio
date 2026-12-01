@@ -15,6 +15,8 @@ import CloudRoundedIcon from '@mui/icons-material/CloudRounded';
 import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
 import StorageRoundedIcon from '@mui/icons-material/StorageRounded';
 import HubRoundedIcon from '@mui/icons-material/HubRounded';
+import useSectionMount from '../../hooks/useSectionMount.js';
+import useStaggeredCount from '../../hooks/useStaggeredCount.js';
 import './skills.css';
 
 export default function SkillsSection({
@@ -72,10 +74,32 @@ export default function SkillsSection({
     <StorageRoundedIcon key="storage" />,
     <HubRoundedIcon key="hub" />,
   ];
+  const {
+    isMounted,
+    reservedHeight,
+    sectionRef,
+    sectionStyle,
+  } = useSectionMount({
+    desktopHeight: 1200,
+    mobileHeight: 1550,
+  });
+  const visibleSkillGroupCount = useStaggeredCount(groups.length, isMounted, 95);
+  const visibleFloatingIconCount = useStaggeredCount(floatingIconCount, isMounted, 45);
+  const contentIsRevealing = isMounted && (
+    visibleSkillGroupCount < groups.length || visibleFloatingIconCount < floatingIconCount
+  );
+  const mountStyle = contentIsRevealing
+    ? { minHeight: `${reservedHeight}px` }
+    : sectionStyle;
 
   return (
-    <section className={`skills-section section-pad ${className}`.trim()} id={id}>
-      <Container maxWidth={containerMaxWidth} className={containerClassName}>
+    <section
+      className={`skills-section section-pad ${className}`.trim()}
+      id={id}
+      ref={sectionRef}
+      style={mountStyle}
+    >
+      {isMounted && <Container maxWidth={containerMaxWidth} className={`section-reveal ${containerClassName}`.trim()}>
         <div className={`skills-section-heading section-heading ${headingClassName}`.trim()}>
           <span className={`section-index ${sectionIndexClassName}`.trim()}>{sectionIndex}</span>
           <h2 className={titleClassName}>
@@ -83,7 +107,7 @@ export default function SkillsSection({
           </h2>
         </div>
         <SkillsNetwork
-          groups={groups}
+          groups={groups.slice(0, visibleSkillGroupCount)}
           connectorPaths={connectorPaths}
           connectorsFollowCards={connectorsFollowCards}
           className={networkClassName}
@@ -98,18 +122,18 @@ export default function SkillsSection({
             frameClassName={imageFrameClassName}
             className={coreClassName}
             floatingIcons={decorativeIcons}
-            floatingIconCount={floatingIconCount}
+            floatingIconCount={visibleFloatingIconCount}
             floatingIconTrajectories={floatingIconTrajectories}
             floatingIconsClassName={floatingIconsClassName}
           />
         </SkillsNetwork>
         <section
-          className={`skills-language-section ${languageSectionClassName}`.trim()}
+          className={`skills-language-section section-reveal ${languageSectionClassName}`.trim()}
           aria-label={languageTitle}
         >
           <h3 className={`language-heading ${languageHeadingClassName}`.trim()}>{languageTitle}</h3>
           {languageSubtitle && <p className="language-subtitle">{languageSubtitle}</p>}
-          <div className="skills-language-content">
+          <div className="skills-language-content section-reveal">
             <LanguageAudioPlayer
               src={languageAudioSrc}
               type={languageAudioType}
@@ -125,7 +149,7 @@ export default function SkillsSection({
             />
           </div>
         </section>
-      </Container>
+      </Container>}
     </section>
   );
 }

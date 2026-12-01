@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Container, Tab, Tabs } from '@mui/material';
 import ProjectCard from './ProjectCard.jsx';
 import { defaultProjects, projectFilters } from './projectsData.jsx';
+import useSectionMount from '../../hooks/useSectionMount.js';
+import useStaggeredCount from '../../hooks/useStaggeredCount.js';
 import './projects.css';
 
 export default function ProjectsSection({
@@ -19,10 +21,28 @@ export default function ProjectsSection({
     projectFilter === 'All'
       ? projects
       : projects.filter((project) => project.type === projectFilter);
+  const {
+    isMounted,
+    reservedHeight,
+    sectionRef,
+    sectionStyle,
+  } = useSectionMount({
+    desktopHeight: 950,
+    mobileHeight: 1700,
+  });
+  const visibleProjectCount = useStaggeredCount(visibleProjects.length, isMounted, 85, projectFilter);
+  const sectionMountStyle = isMounted && visibleProjectCount < visibleProjects.length
+    ? { minHeight: `${reservedHeight}px` }
+    : sectionStyle;
 
   return (
-    <section className="projects-section section-pad" id={id}>
-      <Container maxWidth={containerMaxWidth}>
+    <section
+      className="projects-section section-pad"
+      id={id}
+      ref={sectionRef}
+      style={sectionMountStyle}
+    >
+      {isMounted && <Container maxWidth={containerMaxWidth} className="section-reveal">
         <div className="projects-heading">
           <div className="section-heading">
             <span className="section-index">{sectionIndex}</span>
@@ -40,13 +60,13 @@ export default function ProjectsSection({
             ))}
           </Tabs>
         </div>
-        <div className="project-grid">
-          {visibleProjects.map((project, index) => (
+        <div className="project-grid section-reveal-list">
+          {visibleProjects.slice(0, visibleProjectCount).map((project, index) => (
             <ProjectCard key={project.name} project={project} index={index} />
           ))}
         </div>
         {footnote && <div className="projects-footnote">{footnote} <span>↗</span></div>}
-      </Container>
+      </Container>}
     </section>
   );
 }

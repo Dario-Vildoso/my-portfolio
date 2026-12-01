@@ -119,7 +119,7 @@ export default function SkillsNetwork({
   }, [connectorsFollowCards, groups.length, scheduleConnectorUpdate]);
 
   return (
-    <div ref={networkRef} className={`skills-network ${className}`.trim()}>
+    <div ref={networkRef} className={`skills-network section-reveal-list ${className}`.trim()}>
       {connectorPaths.length > 0 && (
         <svg
           className={`skills-connectors ${connectorClassName}`.trim()}

@@ -1,0 +1,163 @@
+.hero { min-height: 650px; position: relative; background: #f4f2eb; overflow: hidden; }
+.hero-inner { min-height: 610px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 44px; padding-top: 48px; padding-bottom: 54px; }
+.hero-copy { position: relative; z-index: 1; padding-bottom: 14px; }
+.eyebrow { color: #657169; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+.eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 25px; }
+.eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fa684b;
+  box-shadow: 0 0 0 4px rgba(250, 104, 75, .13);
+  animation: glow-pulse 1.5s ease infinite;
+}
+
+@keyframes glow-pulse {
+  0% { box-shadow: 0 0 0 4px rgba(250, 203, 75, 0.43); }
+  100% { box-shadow: 0 0 0 10px rgba(250, 104, 75, .04); }
+}
+
+.hero h1 { max-width: 690px; margin-bottom: 20px; font-size: clamp(48px, 6vw, 76px); font-weight: 500; line-height: 1.04; letter-spacing: 0; }
+.hero h1 em { color: #fa684b; font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+.hero-description { max-width: 465px; color: #68736a; font-size: 15px; line-height: 1.8; }
+.hero-actions { align-items: center; margin-top: 28px; }
+.button-dark.MuiButton-root { background: #174d3d; color: white; border-radius: 3px; box-shadow: none; padding: 12px 17px; font-size: 13px; }
+.button-dark.MuiButton-root:hover { background: #103a2d; box-shadow: none; }
+.button-text.MuiButton-root { color: #174d3d; font-size: 12px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 56px; color: #68736a; font-size: 10px; }
+.hero-meta span { display: inline-flex; gap: 7px; align-items: center; }
+.hero-meta svg { color: #fa684b; }
+.hero-art { position: relative; width: 100%; max-width: 480px; height: 490px; justify-self: end; }
+.portrait-frame { position: absolute; inset: 12px 15px 22px 42px; overflow: hidden; background: #d7e1d5; }
+.portrait-frame::after { position: absolute; content: ''; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(12, 42, 31, .18)); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: saturate(.82); }
+.orbit-note { position: absolute; top: 65px; left: -18px; display: grid; place-content: center; width: 112px; height: 112px; border-radius: 50%; background: #f7c65b; color: #174d3d; text-align: center; font-size: 9px; font-weight: 700; line-height: 1.55; letter-spacing: .7px; transform: rotate(-9deg); }
+.orbit-note span { font-size: 22px; line-height: 1.2; }
+.art-caption { position: absolute; right: 0; bottom: 1px; color: #68736a; font-size: 9px; letter-spacing: 1px; }
+.hero-bottom { position: absolute; bottom: 0; left: 50%; width: min(100% - 64px, 1176px); transform: translateX(-50%); border-top: 1px solid rgba(23, 37, 30, .17); display: flex; justify-content: space-between; padding: 15px 0; color: #68736a; font-size: 9px; letter-spacing: 1px; }
+
+@media (max-width: 900px) {
+  .hero-inner.MuiContainer-root { grid-template-columns: 1fr .8fr; gap: 20px; }
+  .hero-art { height: 410px; }
+}
+
+@media (max-width: 680px) {
+  .hero { min-height: auto; }
+  .hero-inner.MuiContainer-root { min-height: auto; display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding-top: 56px; padding-bottom: 76px; }
+  .hero h1 { font-size: clamp(46px, 12vw, 65px); }
+  .hero-description { font-size: 14px; }
+  .hero-meta { margin-top: 32px; gap: 12px 20px; }
+  .hero-art { justify-self: auto; align-self: center; width: min(100%, 400px); height: 390px; }
+  .portrait-frame { inset: 12px 8px 22px 35px; }
+  .orbit-note { left: -3px; width: 94px; height: 94px; font-size: 8px; }
+  .hero-bottom { width: calc(100% - 40px); }
+}
+
+.hero {
+  min-height: 350px;
+  background-color: var(--base);
+  background-image:
+    linear-gradient(rgba(113, 227, 189, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(113, 227, 189, .035) 1px, transparent 1px);
+  background-size: 62px 62px;
+  background-position:
+    0 var(--parallax-y, 0px),
+    0 var(--parallax-y, 0px);
+  will-change: background-position;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-inner.MuiContainer-root { max-width: 1280px; }
+.eyebrow { color: var(--yellow); font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .7px; }
+.eyebrow span { background: var(--gold); box-shadow: 0 0 0 4px rgba(215, 243, 106, .12); }
+.hero h1 { max-width: 760px; color: var(--ink); font-size: 64px; font-weight: 600; line-height: 1.08; }
+.hero h1 em { color: var(--yellow); font-family: 'IBM Plex Sans', sans-serif; font-style: normal; font-weight: 600; }
+.hero-description { max-width: 500px; color: var(--muted); }
+.button-dark.MuiButton-root { background: var(--yellow); color: #101719; border-radius: 3px; font-weight: 700; }
+.button-dark.MuiButton-root:hover { background: #91efd0; }
+.button-text.MuiButton-root { color: var(--ink); }
+.hero-meta { color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 10px; }
+.hero-meta svg { color: var(--yellow); }
+.hero-art { height: auto; align-self: center; }
+.terminal-window { overflow: hidden; border: 1px solid #38494b; border-radius: 5px; background: #131c1f; box-shadow: 0 26px 70px rgba(0, 0, 0, .28); }
+.terminal-bar { height: 43px; display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; padding: 0 14px; border-bottom: 1px solid #2a383a; color: #9baaa5; font: 11px 'IBM Plex Mono', monospace; }
+.terminal-bar > span:nth-child(2) { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.terminal-bar > span:last-child { justify-self: end; }
+.terminal-bar svg { font-size: 14px; color: var(--yellow); }
+.terminal-dots { display: flex; gap: 5px; }
+.terminal-dots i { width: 8px; height: 8px; border-radius: 50%; background: #fa746c; }
+.terminal-dots i:nth-child(2) { background: #e8bd61; }
+.terminal-dots i:nth-child(3) { background: #71c995; }
+.terminal-code { padding: 28px 15px 32px; color: #d7e1dd; font: 12px/2.4 'IBM Plex Mono', monospace; white-space: nowrap; }
+.terminal-code > div { min-height: 28px; }
+.terminal-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.terminal-title svg { font-size: 16px; }
+
+.terminal-code {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.terminal-line {
+  display: flex;
+  min-height: 24px;
+  white-space: pre;
+}
+
+.code-line {
+  display: inline-block;
+  width: 32px;
+  flex-shrink: 0;
+  color: #657169;
+  user-select: none;
+}
+
+.code-content { white-space: pre; }
+
+.terminal-line { min-width: max-content; }
+
+.terminal-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  margin-left: 2px;
+  vertical-align: middle;
+  background: var(--mint);
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+@keyframes cursor-blink {
+  to { visibility: hidden; }
+}
+
+.code-line { display: inline-block; width: 35px; color: #526364; user-select: none; }
+.code-purple { color: #c4a6ff; }
+.code-yellow { color: var(--gold); }
+.code-green { color: var(--yellow); }
+.code-orange { color: #f1aa73; }
+.terminal-status { display: flex; justify-content: space-between; padding: 8px 14px; background: #1d2c2b; color: #b8c8c0; font: 9px 'IBM Plex Mono', monospace; }
+.terminal-status span:first-child { margin-right: auto; padding-right: 7px; color: var(--yellow); }
+.terminal-caption { display: flex; justify-content: space-between; margin-top: 12px; color: var(--muted); font: 10px 'IBM Plex Mono', monospace; }
+.terminal-caption span:last-child { color: var(--gold); }
+.hero-bottom { border-color: var(--line); color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+@media (max-width: 980px) {
+  .hero-inner.MuiContainer-root { grid-template-columns: 1fr .9fr; }
+  .hero-art { height: auto; }
+}
+
+@media (max-width: 680px) {
+  .hero { min-height: auto; }
+  .hero-inner.MuiContainer-root { min-height: auto; display: flex; flex-direction: column; align-items: stretch; padding-top: 54px; padding-bottom: 76px; }
+  .hero h1 { font-size: 44px; }
+  .hero-art { width: 100%; max-width: none; margin-top: 8px; }
+  .terminal-code { overflow-x: auto; padding: 19px 12px 23px; font-size: 10px; }
+  .terminal-bar { grid-template-columns: 1fr 2fr 1fr; padding: 0 10px; }
+}
