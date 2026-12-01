@@ -249,17 +249,19 @@
 .language-player-orb-wrap::after,
 .language-player-orb-halo {
   position: absolute;
-  inset: 3px;
-  border-radius: 50%;
+  inset: -14px;
   content: '';
-  pointer-events: none;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 200, 8, .2);
 }
 .language-player-orb-wrap::before {
-  inset: 14px;
+  inset: -64px;
+  border-color: rgba(240, 201, 8, 0.116);
 }
 .language-player-orb-wrap::after {
-  inset: 0;
-  border-color: rgba(246, 255, 0, 0.11);
+  inset: -20px;
+  border-color: rgba(246, 255, 0, 0.226);
+  background: radial-gradient(circle, rgba(240, 200, 8, .1), transparent 70%);
 }
 .language-player-orb-halo {
   inset: 4px;
