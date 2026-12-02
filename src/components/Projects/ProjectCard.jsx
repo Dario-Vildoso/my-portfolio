@@ -35,6 +35,10 @@ export default function ProjectCard({ project, index }) {
     event.currentTarget.style.setProperty('--tilt-y', '0deg');
   };
 
+  const titleUrl =
+  project.liveUrl?.trim() ||
+  project.demoUrl?.trim()
+
   return (
     <Card
       className={`project-card project-card--${project.color}`}
@@ -51,9 +55,38 @@ export default function ProjectCard({ project, index }) {
       )}
       <CardContent className="project-content">
         <div className={`project-title-row${hasImage ? '' : ' project-title-row--no-image'}`}>
-          <h3>{project.name}</h3>
-          <span>{project.source}</span>
-          {!hasImage && projectLink}
+          <div className="project-title-main">
+            <h3>
+              {titleUrl ? (
+                <a
+                  className="project-title-link"
+                  href={titleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {project.name}
+                </a>
+              ) : (
+                project.name
+              )}
+            </h3>
+
+            {project.liveUrl?.trim() && (
+              <a className="project-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                Live
+              </a>
+            )}
+
+            {project.demoUrl?.trim() && (
+              <a className="project-demo-link" href={project.demoUrl} target="_blank" rel="noopener noreferrer">
+                Demo
+              </a>
+            )}
+          </div>
+          <div className="project-source">
+            <span>{project.source}</span>
+            {!hasImage && projectLink}
+          </div>
         </div>
         <p>{project.description}</p>
         <span className="project-type">{project.type}</span>
