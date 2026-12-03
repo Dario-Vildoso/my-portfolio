@@ -1,6 +1,5 @@
 import { Container } from '@mui/material';
 import goldenImage from '../../assets/images/Golden.jpeg';
-import LanguageCard from './LanguageCard.jsx';
 import LanguageAudioPlayer from './LanguageAudioPlayer.jsx';
 import SkillsCore from './SkillsCore.jsx';
 import SkillsNetwork from './SkillsNetwork.jsx';
@@ -37,23 +36,20 @@ export default function SkillsSection({
   languageSubtitle = 'Native Spanish · English (C1)',
   languageAudioSrc = '',
   languageAudioType = 'audio/mpeg',
-  languageAudioTitle = 'Play a language sample',
+  languageAudioTitle = 'Language sample',
   languages = defaultLanguages,
-  languageButtonLabel = 'Listen',
   containerMaxWidth = 'lg',
   className = '',
   containerClassName = '',
   imageClassName = '',
   imageFrameClassName = '',
-  languageCardClassName = '',
   languageSectionClassName = '',
   languageAudioPlayerClassName = '',
-  languageAudioButtonClassName = '',
   networkClassName = '',
   connectorClassName = '',
   coreClassName = '',
   languageHeadingClassName = '',
-  languageUnavailableMessage = 'Audio playback is not available in this browser.',
+  languageUnavailableMessage = 'Add a recording to enable playback.',
   floatingIcons,
   floatingIconCount = 12,
   floatingIconTrajectories,
@@ -111,17 +107,12 @@ export default function SkillsSection({
           {languageSubtitle && <p className="language-subtitle">{languageSubtitle}</p>}
           <div className="skills-language-content">
             <LanguageAudioPlayer
+              languages={languages}
               src={languageAudioSrc}
               type={languageAudioType}
               title={languageAudioTitle}
-              className={languageAudioPlayerClassName}
-            />
-            <LanguageCard
-              languages={languages}
-              buttonLabel={languageButtonLabel}
-              audioButtonClassName={languageAudioButtonClassName}
-              className={languageCardClassName}
               unavailableMessage={languageUnavailableMessage}
+              className={languageAudioPlayerClassName}
             />
           </div>
         </section>
