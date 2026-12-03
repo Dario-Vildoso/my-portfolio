@@ -105,7 +105,7 @@ function App() {
                 <Button
                   className="button-dark"
                   variant="contained"
-                  endIcon={<NorthEastRoundedIcon />}
+                  endIcon={<NorthEastRoundedIcon sx={{ color: '#ffe877' }} />}
                   onClick={() => goToSection('proyectos')}
                 >
                   View projects
