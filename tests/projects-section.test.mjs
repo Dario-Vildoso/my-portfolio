@@ -24,6 +24,14 @@ test('renders the featured GitHub projects with matching category filters and li
   const { defaultProjects, projectFilters } = projectData;
 
   assert.equal(defaultProjects.length, 6);
+  assert.deepEqual(defaultProjects.map((project) => project.name), [
+    'SDIS',
+    'Chacra',
+    'Reinforcement Learning',
+    'TetrisBot',
+    'Aggregator_Ruby',
+    'Publicator-Ruby',
+  ]);
   assert.deepEqual(projectFilters, ['All', 'AI', 'Full Stack', 'Backend']);
   assert.deepEqual(
     [...new Set(defaultProjects.map((project) => project.type))].sort(),
@@ -34,6 +42,9 @@ test('renders the featured GitHub projects with matching category filters and li
   assert.equal((markup.match(/aria-label="Open [^"]+ on GitHub"/g) ?? []).length, 6);
   assert.doesNotMatch(markup, /class="project-image/);
   assert.ok(defaultProjects.every((project) => project.url.startsWith('https://github.com/')));
+  assert.ok(defaultProjects.every((project) => markup.includes(project.name)));
+  assert.ok(markup.includes(defaultProjects[0].liveUrl));
+  assert.ok(markup.includes(defaultProjects[1].demoUrl));
 });
 
 test('omits the image area for missing or blank images while keeping the project link', () => {
@@ -46,6 +57,6 @@ test('omits the image area for missing or blank images while keeping the project
     );
 
     assert.doesNotMatch(markup, /class="project-image/);
-    assert.match(markup, /aria-label="Open Unsupervised Learning on GitHub"/);
+    assert.match(markup, new RegExp(`aria-label="Open ${projectData.defaultProjects[0].name} on GitHub"`));
   }
 });
