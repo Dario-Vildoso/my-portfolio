@@ -11,6 +11,8 @@ import WebRoundedIcon from '@mui/icons-material/WebRounded';
 import BoltRoundedIcon from '@mui/icons-material/BoltRounded';
 import SecurityRoundedIcon from '@mui/icons-material/SecurityRounded';
 import HubRoundedIcon from '@mui/icons-material/HubRounded';
+import presentationAudio from '../../assets/audio/Presentation.mp3';
+import presentacionAudio from '../../assets/audio/Presentacion.mp3';
 
 const createSkill = (label, Icon, color) => ({
   label,
@@ -66,8 +68,8 @@ export const defaultSkillGroups = [
 ];
 
 export const defaultLanguages = [
-  { id: 'spanish', label: 'Spanish', lang: 'es-ES', level: 'Native', audioSrc: '' },
-  { id: 'english', label: 'English', lang: 'en-US', level: 'C1', audioSrc: '' },
+  { id: 'english', label: 'English', lang: 'en-US', level: 'C1', audioSrc: presentationAudio },
+  { id: 'spanish', label: 'Spanish', lang: 'es-ES', level: 'Native', audioSrc: presentacionAudio },
 ];
 
 export const defaultConnectorPaths = [
