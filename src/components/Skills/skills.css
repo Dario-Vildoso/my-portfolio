@@ -1,4 +1,5 @@
 .skills-section {
+  overflow-x: clip;
   background:
     linear-gradient(
       20deg,

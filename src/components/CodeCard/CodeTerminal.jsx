@@ -61,7 +61,7 @@ export default function CodeTerminal({
   const lines = displayedCode.split("\n");
 
   return (
-    <div className="hero-art">
+    <div className="code-terminal">
       <div className="terminal-window">
 
         {/* Header */}
